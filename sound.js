@@ -1,5 +1,5 @@
 // The inside of an empty ship, made while it plays: engines, air, a radar, the computer on board
-// and the hull. Browsers only allow sound after the visitor clicks or presses a key.
+// and the hull.
 (() => {
   const button = document.getElementById("sound");
   const VOLUME = 0.5;
@@ -136,31 +136,19 @@
     if (!on) rest = setTimeout(() => ctx.suspend(), 400);
   }
 
-  const saved = {
-    get muted() { try { return localStorage.getItem("sound") === "off"; } catch { return false; } },
-    set muted(off) { try { localStorage.setItem("sound", off ? "off" : "on"); } catch {} },
-  };
-  function first(e) {
-    if (button.contains(e.target) || e.key === "Escape" || e.key === "Tab") return;
-    forget();
-    if (!saved.muted) play(true);
+  // It plays on every visit. When the browser keeps it waiting, the first click or key starts it.
+  const waiting = () => playing && ctx.state !== "running";
+  function wake(e) {
+    if (waiting() && !button.contains(e.target)) ctx.resume();
   }
-  function forget() {
-    removeEventListener("pointerup", first);
-    removeEventListener("keydown", first);
-  }
-  addEventListener("pointerup", first);
-  addEventListener("keydown", first);
+  for (const type of ["pointerdown", "pointerup", "keydown"]) addEventListener(type, wake);
+  button.onclick = () => { waiting() ? ctx.resume() : play(!playing); };
 
-  button.onclick = () => {
-    forget();
-    play(!playing);
-    saved.muted = !playing;
-  };
   // Silent while the visitor is in another tab of the browser.
   let resume = false;
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) { resume = playing; if (playing) play(false); }
     else if (resume) { resume = false; play(true); }
   });
+  addEventListener("load", () => { document.hidden ? resume = true : play(true); });
 })();
