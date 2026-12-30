@@ -1,6 +1,6 @@
 # Portfolio
 
-My personal website: games, computer graphics, algorithms and technical reports.
+My personal website: games, computer graphics and algorithms.
 
 **[Open the website](https://bryannsss.vercel.app/)**
 
@@ -8,7 +8,7 @@ My personal website: games, computer graphics, algorithms and technical reports.
 
 The black hole on the home page follows the paths of light around a Schwarzschild black hole and draws the result with text characters. Drag it to turn it.
 
-Made with HTML, CSS and JavaScript, without a build step. The report reader uses [PDF.js](https://mozilla.github.io/pdf.js/).
+Made with HTML, CSS and JavaScript, without a build step.
 
 To run it, serve the folder:
 

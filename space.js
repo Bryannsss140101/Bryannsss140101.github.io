@@ -11,8 +11,6 @@ const TRAVEL = 700; // Milliseconds to go from one tab to another.
   const PLACES = [
     [],
     [{ x: 0.86, y: 0.88, r: 0.12, a: "yellow", b: "magenta", bands: 7, ring: 0.3 }, { x: 0.05, y: 0.8, r: 0.05, a: "green", b: "teal" }],
-    [{ x: 0.08, y: 0.86, r: 0.14, a: "green", b: "teal", bands: 5 }, { x: 0.95, y: 0.42, r: 0.045, a: "magenta", b: "violet" }],
-    [{ x: 0.76, y: 0.88, r: 0.16, a: "magenta", b: "violet", bands: 6 }, { x: 0.55, y: 0.76, r: 0.035, a: "yellow", b: "green" }, { x: 0.13, y: 0.85, r: 0.07, a: "teal", b: "green" }],
     [{ x: 0.2, y: 0.87, r: 0.1, a: "teal", b: "violet", bands: 6, ring: -0.35 }, { x: 0.88, y: 0.86, r: 0.075, a: "yellow", b: "magenta" }],
     [{ x: 0.8, y: 0.8, r: 0.17, a: "green", b: "yellow" }, { x: 0.6, y: 0.72, r: 0.035, a: "magenta", b: "violet" }, { x: 0.12, y: 0.9, r: 0.055, a: "yellow", b: "magenta", bands: 4 }],
   ];

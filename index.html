@@ -22,17 +22,15 @@
   // The opening is only for visits that start on Home.
   if (["", "#home"].includes(location.hash) && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("opening");
 </script>
-<noscript><style>main > section[hidden] { display: block !important; }</style></noscript>
+<noscript><style>main > section[hidden] { display: block !important; } .projects article { display: flex; }</style></noscript>
 </head>
 <body>
 <canvas id="space" aria-hidden="true" hidden></canvas>
 <header>
   <nav>
     <a href="#home">Home</a>
-    <a href="#games">Games</a>
-    <a href="#graphics">Graphics</a>
-    <a href="#algorithms">Algorithms</a>
-    <a href="#reports">Reports</a>
+    <a href="#projects">Projects</a>
+    <a href="#docs">Docs</a>
     <a href="#about">About</a>
   </nav>
   <button id="sound" type="button" aria-label="Sound" aria-pressed="false" title="Play sound">
@@ -50,7 +48,7 @@
     <div class="intro">
       <h1>Bryan Ninamango Arroyo</h1>
       <p>I study Computer Science at UTEC and build games, computer graphics and physics simulations.</p>
-      <p class="buttons"><a class="button main" href="#games">See my projects</a> <a class="button" href="#about">About me</a></p>
+      <p class="buttons"><a class="button main" href="#projects">See my projects</a> <a class="button" href="#about">About me</a></p>
       <p class="links">
         <a href="https://github.com/Bryannsss140101">GitHub</a>
         <a href="https://www.linkedin.com/in/bryannsss/">LinkedIn</a>
@@ -58,123 +56,82 @@
     </div>
   </section>
 
-  <section id="games" hidden>
-    <h2>Games</h2>
-    <div class="cards two">
-      <article>
+  <section id="projects" hidden>
+    <h2>Projects</h2>
+    <!-- To add a project: copy one article into its group. Its line in the list is made from data-name, the title and data-tag. -->
+    <div class="projects">
+      <h3 class="group">Games</h3>
+      <article data-name="resident-evil-recreation" data-tag="Unity">
         <a class="view" href="https://bryannsss140101.github.io/resident-evil-recreation/" tabindex="-1"><img src="img/mansion-1.webp" alt="Mansion hall seen from a fixed camera"></a>
-        <h3>Resident Evil Recreation</h3>
+        <h4>Resident Evil Recreation</h4>
         <p>The mansion hall of the original game, rebuilt in Unity. Its cameras run on Fixed Camera System, a tool I developed that is awaiting review for the Asset Store.</p>
         <p class="note">Desktop only, about 85 MB. Non-commercial fan project, not affiliated with Capcom.</p>
         <p class="buttons"><a class="button main" href="https://bryannsss140101.github.io/resident-evil-recreation/">Play</a> <a class="button" href="https://github.com/Bryannsss140101/resident-evil-recreation">GitHub</a></p>
       </article>
-      <article>
+      <article data-name="pong" data-tag="Unity">
         <a class="view" href="https://bryannsss140101.itch.io/pong" tabindex="-1"><img class="whole" src="img/pong.webp" alt="Pong match with a glowing CRT border"></a>
-        <h3>PONG+</h3>
+        <h4>PONG+</h4>
         <p>A retro Pong for two players on one keyboard, with ball spin and an optional CRT filter.</p>
         <p class="buttons"><a class="button main" href="https://bryannsss140101.itch.io/pong">Download</a></p>
       </article>
-    </div>
-  </section>
-
-  <section id="graphics" hidden>
-    <h2>Graphics</h2>
-    <div class="cards">
-      <article>
+      <h3 class="group">Graphics</h3>
+      <article data-name="optical-rainbow" data-tag="JavaScript">
         <a class="view" href="https://bryannsss140101.github.io/optical-rainbow/" tabindex="-1"><img src="img/rainbow.webp" alt="Primary and secondary rainbow arcs"></a>
-        <h3>Optical Rainbow</h3>
+        <h4>Optical Rainbow</h4>
         <p>How a rainbow forms, from one ray inside a water drop to the arcs in the sky.</p>
         <p class="buttons"><a class="button main" href="https://bryannsss140101.github.io/optical-rainbow/">Demo</a> <a class="button" href="https://github.com/Bryannsss140101/optical-rainbow">GitHub</a></p>
       </article>
-      <article>
+      <article data-name="algorithm-dda" data-tag="Python">
         <a class="view drawing" href="https://bryannsss140101.github.io/algorithm-dda/" tabindex="-1"><img src="img/dda.svg" alt="A line and the pixels chosen by the algorithm"></a>
-        <h3>Algorithm DDA</h3>
+        <h4>Algorithm DDA</h4>
         <p>Line rasterization with the Digital Differential Analyzer, in Python.</p>
-        <p class="buttons"><a class="button main" href="https://bryannsss140101.github.io/algorithm-dda/">Demo</a> <a class="button" href="https://github.com/Bryannsss140101/algorithm-dda">GitHub</a> <a class="button" href="#dda">Report</a></p>
+        <p class="buttons"><a class="button main" href="https://bryannsss140101.github.io/algorithm-dda/">Demo</a> <a class="button" href="https://github.com/Bryannsss140101/algorithm-dda">GitHub</a> <a class="button" href="#docs/dda">Report</a></p>
       </article>
-      <article>
+      <article data-name="photomosaic" data-tag="Python">
         <a class="view" href="https://bryannsss140101.github.io/photomosaic/" tabindex="-1"><img src="img/photomosaic.webp" alt="Close-up of a photomosaic, where each tile is a small photo"></a>
-        <h3>Photomosaic</h3>
+        <h4>Photomosaic</h4>
         <p>Rebuilds an image with hundreds of small photos, using NumPy and OpenCV.</p>
         <p class="buttons"><a class="button main" href="https://bryannsss140101.github.io/photomosaic/">Demo</a> <a class="button" href="https://github.com/Bryannsss140101/photomosaic">GitHub</a></p>
       </article>
-    </div>
-    <div class="cards two shaders">
-      <article>
-        <a class="view wide" href="https://www.shadertoy.com/view/wffGWM" tabindex="-1"><canvas data-shader="flower" role="img" aria-label="Yellow flower that turns slowly"></canvas></a>
-        <h3>Yellow Flower</h3>
+      <article data-name="yellow-flower" data-tag="GLSL">
+        <a class="view" href="https://www.shadertoy.com/view/wffGWM" tabindex="-1"><canvas data-shader="flower" role="img" aria-label="Yellow flower that turns slowly"></canvas></a>
+        <h4>Yellow Flower</h4>
         <p>A GLSL shader that draws a flower with polar coordinates and three layers of petals.</p>
         <p class="buttons"><a class="button main" href="https://www.shadertoy.com/view/wffGWM">Shadertoy</a></p>
       </article>
-      <article>
-        <a class="view wide" href="https://www.shadertoy.com/view/tfX3WM" tabindex="-1"><canvas data-shader="cosine" role="img" aria-label="Colors that flow slowly"></canvas></a>
-        <h3>Cosine Color Flow</h3>
+      <article data-name="cosine-color-flow" data-tag="GLSL">
+        <a class="view" href="https://www.shadertoy.com/view/tfX3WM" tabindex="-1"><canvas data-shader="cosine" role="img" aria-label="Colors that flow slowly"></canvas></a>
+        <h4>Cosine Color Flow</h4>
         <p>A GLSL shader with an animated color pattern built from cosine waves.</p>
         <p class="buttons"><a class="button main" href="https://www.shadertoy.com/view/tfX3WM">Shadertoy</a></p>
       </article>
-    </div>
-  </section>
-
-  <section id="algorithms" hidden>
-    <h2>Algorithms</h2>
-    <div class="cards">
-      <article>
+      <h3 class="group">Algorithms</h3>
+      <article data-name="tic-tac-toe" data-tag="C++">
         <a class="view drawing" href="https://bryannsss140101.github.io/tic-tac-toe-minimax/" tabindex="-1"><img src="img/board.svg" alt="Tic Tac Toe board"></a>
-        <h3>Tic Tac Toe</h3>
+        <h4>Tic Tac Toe</h4>
         <p>An opponent that never loses. The AI is written in C++ with Minimax.</p>
-        <p class="buttons"><a class="button main" href="https://bryannsss140101.github.io/tic-tac-toe-minimax/">Play</a> <a class="button" href="https://github.com/Bryannsss140101/tic-tac-toe-minimax">GitHub</a> <a class="button" href="#tic-tac-toe">Report</a></p>
+        <p class="buttons"><a class="button main" href="https://bryannsss140101.github.io/tic-tac-toe-minimax/">Play</a> <a class="button" href="https://github.com/Bryannsss140101/tic-tac-toe-minimax">GitHub</a> <a class="button" href="#docs/tic-tac-toe">Report</a></p>
       </article>
-      <article>
+      <article data-name="binary-search-tree" data-tag="C++">
         <a class="view drawing" href="https://bryannsss140101.github.io/binary-search-tree/" tabindex="-1"><img src="img/tree.svg" alt="Search path in a binary search tree"></a>
-        <h3>Binary Search Tree</h3>
+        <h4>Binary Search Tree</h4>
         <p>A generic, header-only tree for C++20, with its traversals step by step.</p>
         <p class="buttons"><a class="button main" href="https://bryannsss140101.github.io/binary-search-tree/">Demo</a> <a class="button" href="https://github.com/Bryannsss140101/binary-search-tree">GitHub</a></p>
       </article>
-      <article>
+      <article data-name="suggestion-trie" data-tag="C++">
         <a class="view drawing" href="https://bryannsss140101.github.io/suggestion-trie/" tabindex="-1"><img src="img/trie.svg" alt="Trie with the words suggest, sugar and sun"></a>
-        <h3>Suggestion Trie</h3>
+        <h4>Suggestion Trie</h4>
         <p>Autocompletion and text prediction as you type, in C++20.</p>
         <p class="buttons"><a class="button main" href="https://bryannsss140101.github.io/suggestion-trie/">Demo</a> <a class="button" href="https://github.com/Bryannsss140101/suggestion-trie">GitHub</a></p>
       </article>
     </div>
   </section>
 
-  <section id="reports" hidden>
-    <h2>Reports</h2>
-    <!-- To add a report: put the PDF in reports/ and copy one of these cards. The part after # is the name of the PDF. -->
-    <div class="cards" id="report-list">
-      <article>
-        <a class="view" href="#dda" tabindex="-1"><img src="img/report-dda.webp" alt="Cover of the report"></a>
-        <h3>Digital Differential Analyzer</h3>
-        <p>Line rasterization with the DDA algorithm: theory, formulation and a Python implementation.</p>
-        <p class="note"><time datetime="2026-06">June 2026</time>, in Spanish</p>
-        <p class="buttons"><a class="button main" href="#dda">Read</a> <a class="button" href="reports/dda.pdf" download>Download</a></p>
-      </article>
-      <article>
-        <a class="view" href="#tic-tac-toe" tabindex="-1"><img src="img/report-tic-tac-toe.webp" alt="Cover of the report"></a>
-        <h3>Tic Tac Toe</h3>
-        <p>A game AI in C++ that picks its moves with the Minimax algorithm.</p>
-        <p class="note"><time datetime="2026-01">January 2026</time>, in Spanish</p>
-        <p class="buttons"><a class="button main" href="#tic-tac-toe">Read</a> <a class="button" href="reports/tic-tac-toe.pdf" download>Download</a></p>
-      </article>
-      <article>
-        <a class="view" href="#circle" tabindex="-1"><img src="img/report-circle.webp" alt="Cover of the report"></a>
-        <h3>Area of a Circle</h3>
-        <p>Formal derivation of the area formula with integral calculus.</p>
-        <p class="note"><time datetime="2026-01">January 2026</time>, in Spanish</p>
-        <p class="buttons"><a class="button main" href="#circle">Read</a> <a class="button" href="reports/circle.pdf" download>Download</a></p>
-      </article>
-    </div>
-    <div id="reader" hidden>
-      <div class="head">
-        <a class="button back" href="#reports">← All reports</a>
-        <h3 id="report-title"></h3>
-        <p class="buttons"><a class="button" id="open" target="_blank">Open PDF</a> <a class="button main" id="download" download>Download</a></p>
-      </div>
-      <p id="status" role="status" hidden></p>
-      <div id="paper"></div>
-      <p class="buttons end"><a class="button" href="#reports">← All reports</a> <a class="button main" id="next"></a></p>
-    </div>
+  <section id="docs" hidden>
+    <h2>Technical Documentation</h2>
+    <!-- The reports are a website of their own, shown here. It loads the first time the tab is opened. -->
+    <iframe data-src="https://bryannsss140101.github.io/technical-documentation/" title="Technical Documentation"></iframe>
+    <noscript><a href="https://bryannsss140101.github.io/technical-documentation/">Technical Documentation</a></noscript>
   </section>
 
   <section id="about" hidden>
@@ -188,7 +145,13 @@
       <dt>Graphics</dt><dd>Unity, Unreal Engine, Godot, OpenGL, OpenCV, Blender</dd>
       <dt>Scientific</dt><dd>MATLAB, LaTeX, Arduino</dd>
     </dl>
-    <p class="buttons"><a class="button main" href="https://www.linkedin.com/in/bryannsss/">Contact me on LinkedIn</a></p>
+    <h3>Contact</h3>
+    <!-- The text after ?text= is the message that WhatsApp shows already written. -->
+    <p class="buttons"><a class="button main" href="https://wa.me/51916760026?text=Hi%20Bryan%2C%20I%20saw%20your%20portfolio%20and%20I%20would%20like%20to%20talk%20with%20you." target="_blank" rel="noopener">Message me on WhatsApp</a></p>
+    <dl>
+      <dt>Email</dt><dd><a href="mailto:bninamango.personal@gmail.com?subject=Hello%20from%20your%20portfolio">bninamango.personal@gmail.com</a></dd>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/bryannsss/">in/bryannsss</a></dd>
+    </dl>
     </div>
   </section>
 </main>
