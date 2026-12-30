@@ -12,7 +12,7 @@ const TRAVEL = 700; // Milliseconds to go from one tab to another.
     [],
     [{ x: 0.86, y: 0.88, r: 0.12, a: "yellow", b: "magenta", bands: 7, ring: 0.3 }, { x: 0.05, y: 0.8, r: 0.05, a: "green", b: "teal" }],
     [{ x: 0.2, y: 0.87, r: 0.1, a: "teal", b: "violet", bands: 6, ring: -0.35 }, { x: 0.88, y: 0.86, r: 0.075, a: "yellow", b: "magenta" }],
-    [{ x: 0.8, y: 0.8, r: 0.17, a: "green", b: "yellow" }, { x: 0.6, y: 0.72, r: 0.035, a: "magenta", b: "violet" }, { x: 0.12, y: 0.9, r: 0.055, a: "yellow", b: "magenta", bands: 4 }],
+    [{ x: 0.8, y: 0.8, r: 0.17, a: "green", b: "yellow" }, { x: 0.52, y: 0.88, r: 0.035, a: "magenta", b: "violet" }, { x: 0.12, y: 0.9, r: 0.055, a: "yellow", b: "magenta", bands: 4 }],
   ];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const glow = document.createElement("canvas"), gtx = glow.getContext("2d");
