@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260">
+<rect x="2" y="2" width="80" height="80" rx="6" fill="#141b16" stroke="#2a362e"/>
+<path d="M27 25L57 59M57 25L27 59" stroke="#ececec" stroke-width="7"/>
+<rect x="90" y="2" width="80" height="80" rx="6" fill="#141b16" stroke="#2a362e"/>
+<path d="M115 25L145 59M145 25L115 59" stroke="#ececec" stroke-width="7"/>
+<rect x="178" y="2" width="80" height="80" rx="6" fill="#141b16" stroke="#2a362e"/>
+<ellipse cx="218" cy="42" rx="15" ry="18" fill="none" stroke="#6eff42" stroke-width="7"/>
+<rect x="2" y="90" width="80" height="80" rx="6" fill="#141b16" stroke="#2a362e"/>
+<rect x="90" y="90" width="80" height="80" rx="6" fill="#141b16" stroke="#2a362e"/>
+<ellipse cx="130" cy="130" rx="15" ry="18" fill="none" stroke="#6eff42" stroke-width="7"/>
+<rect x="178" y="90" width="80" height="80" rx="6" fill="#141b16" stroke="#2a362e"/>
+<rect x="2" y="178" width="80" height="80" rx="6" fill="#141b16" stroke="#2a362e"/>
+<rect x="90" y="178" width="80" height="80" rx="6" fill="#141b16" stroke="#2a362e"/>
+<rect x="178" y="178" width="80" height="80" rx="6" fill="#141b16" stroke="#2a362e"/>
+</svg>
