@@ -2,7 +2,7 @@
 
 My personal website: games, computer graphics, algorithms and technical reports.
 
-**[Open the website](https://bryannsss140101.github.io/)**
+**[Open the website](https://bryannsss.vercel.app/)**
 
 ![Black hole drawn with text characters](img/cover.jpg)
 
