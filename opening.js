@@ -20,7 +20,7 @@
     title.removeAttribute("aria-label");
   }
   // Once the last line is in place, it doesn't play again until the page is loaded.
-  document.querySelector(".links").onanimationend = () => {
+  document.querySelector(".intro .buttons").onanimationend = () => {
     document.documentElement.classList.remove("opening");
     title.removeAttribute("style");
   };
