@@ -63,12 +63,16 @@ h1 { font-size: clamp(34px, 4.4vw, 60px); line-height: 1.06; font-weight: 400; l
 article .buttons { padding-top: 6px; }
 /* No stars behind the letters. */
 section:not(#home) :is(h3, h4, dt, dd, p:not(.buttons)) { background: var(--bg); }
-.view { display: block; aspect-ratio: 16 / 9; max-height: 52svh; margin-bottom: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-.view:hover { border-color: var(--yellow); box-shadow: 0 0 24px rgb(253 238 9 / .3); }
+.view { display: block; position: relative; aspect-ratio: 16 / 9; max-height: 52svh; margin-bottom: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+a.view:hover { border-color: var(--yellow); box-shadow: 0 0 24px rgb(253 238 9 / .3); }
 .view :is(img, canvas) { display: block; width: 100%; height: 100%; }
 .view img { object-fit: cover; }
 .view .whole { object-fit: contain; background: #000; }
 .view.drawing img { object-fit: contain; padding: 24px; }
+/* The picture is the button. Without a cursor, its play sign is always there, in a corner. */
+a.view::after { content: ""; position: absolute; inset: 0; width: 84px; height: 84px; margin: auto; border: 2px solid var(--yellow); border-radius: 50%; background: rgb(8 11 9 / .75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fdee09' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center / 60% no-repeat; opacity: 0; transition: opacity .2s; }
+a.view:is(:hover, :focus-visible)::after { opacity: .85; }
+@media (hover: none) { a.view::after { inset: auto 12px 12px auto; width: 48px; height: 48px; opacity: .85; } }
 h4 { margin: 0; font-size: 24px; font-weight: 400; }
 article p:not(.buttons) { max-width: 75ch; color: var(--muted); }
 .note { font-size: 14px; }
